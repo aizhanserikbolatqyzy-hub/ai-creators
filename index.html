@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Creators курсы — Жасанды интеллектпен контент жасауды үйрен</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#FFFFFF;
+--surface:#F8F7F4;
+--surface2:#F1EFE9;
+--accent:#1A1A1A;
+--accent2:#2D2D2D;
+--accent-glow:rgba(180,155,100,0.08);
+--gold:#B49B64;
+--gold-light:#D4C49A;
+--gold-dark:#8A7545;
+--teal:#1A1A1A;
+--coral:#B49B64;
+--pink:#B49B64;
+--amber:#B49B64;
+--text:#1A1A1A;
+--text2:#6B6860;
+--text3:#9C998F;
+--radius:16px;
+--gold-gradient:linear-gradient(135deg,#D4C49A,#B49B64,#8A7545);
+--gold-shine:linear-gradient(135deg,#E8DCC4,#B49B64,#D4C49A);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.7}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40%;left:-20%;width:140%;height:140%;background:radial-gradient(ellipse at 30% 20%,rgba(180,155,100,0.06) 0%,transparent 50%),radial-gradient(ellipse at 70% 80%,rgba(180,155,100,0.04) 0%,transparent 50%);pointer-events:none}
+.hero::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.018'/%3E%3C/svg%3E");pointer-events:none}
+
+.badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(212,196,154,0.15),rgba(180,155,100,0.08));border:1px solid rgba(180,155,100,0.3);border-radius:40px;padding:8px 24px;font-size:13px;color:var(--gold-dark);margin-bottom:2rem;position:relative;z-index:1;animation:fadeDown .8s ease;font-weight:400;letter-spacing:1px}
+.badge .dot{width:8px;height:8px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.hero h1{font-family:'Inter',sans-serif;font-size:clamp(2.5rem,6vw,4.2rem);font-weight:600;line-height:1.15;margin-bottom:1.5rem;letter-spacing:-0.02em;position:relative;z-index:1;animation:fadeDown .8s ease .1s both;color:var(--accent)}
+.hero h1 .gradient{background:var(--gold-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.hero-sub{font-size:clamp(1rem,2.5vw,1.15rem);color:var(--text2);max-width:640px;margin-bottom:2.5rem;position:relative;z-index:1;animation:fadeDown .8s ease .2s both;font-weight:400;letter-spacing:0.01em}
+
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+.cta-group{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1;animation:fadeDown .8s ease .3s both}
+.btn-primary{background:var(--gold-gradient);color:#fff;border:none;padding:16px 40px;border-radius:12px;font-size:16px;font-weight:500;letter-spacing:0.02em;cursor:pointer;transition:all .3s;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 40px rgba(180,155,100,0.25)}
+.btn-secondary{background:transparent;color:var(--accent);border:1px solid rgba(26,26,26,0.12);padding:16px 32px;border-radius:12px;font-size:16px;font-weight:400;letter-spacing:0.02em;cursor:pointer;transition:all .3s;font-family:inherit;text-decoration:none}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold-dark);background:rgba(180,155,100,0.04)}
+
+.stats-row{display:flex;gap:3rem;margin-top:4rem;position:relative;z-index:1;animation:fadeUp .8s ease .5s both}
+.stat{text-align:center}
+.stat-num{font-family:'Inter',sans-serif;font-size:2rem;font-weight:600;background:var(--gold-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:13px;color:var(--text3);margin-top:4px;font-weight:400;letter-spacing:0.02em}
+
+section{padding:5rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:4px;font-weight:500;margin-bottom:1rem}
+.section-title{font-family:'Inter',sans-serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:600;line-height:1.25;margin-bottom:1rem;color:var(--accent);letter-spacing:-0.01em}
+.section-desc{font-size:1rem;color:var(--text2);max-width:600px;margin-bottom:3rem;font-weight:400}
+
+.pain-section{background:var(--surface)}
+.pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.pain-card{background:var(--bg);border:1px solid rgba(0,0,0,0.06);border-radius:var(--radius);padding:2rem;transition:all .3s;box-shadow:0 1px 3px rgba(0,0,0,0.02)}
+.pain-card:hover{border-color:rgba(180,155,100,0.4);transform:translateY(-4px);box-shadow:0 12px 32px rgba(180,155,100,0.1)}
+.pain-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:1rem}
+.pain-card h3{font-family:'Inter',sans-serif;font-size:1rem;font-weight:500;margin-bottom:8px;color:var(--accent)}
+.pain-card p{font-size:14px;color:var(--text2);line-height:1.7}
+
+.modules-grid{display:grid;gap:16px}
+.module-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.5rem;background:var(--bg);border:1px solid rgba(0,0,0,0.06);border-radius:var(--radius);padding:1.5rem 2rem;transition:all .3s;box-shadow:0 1px 3px rgba(0,0,0,0.02)}
+.module-card:hover{border-color:rgba(180,155,100,0.4);background:var(--bg);box-shadow:0 12px 32px rgba(180,155,100,0.08)}
+.module-num{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:500;flex-shrink:0}
+.module-info h3{font-family:'Inter',sans-serif;font-size:1rem;font-weight:500;margin-bottom:4px;color:var(--accent)}
+.module-info p{font-size:13px;color:var(--text2)}
+.module-tools{display:flex;gap:6px;flex-wrap:wrap}
+.tool-tag{font-size:11px;padding:4px 10px;border-radius:20px;border:1px solid rgba(180,155,100,0.2);color:var(--gold-dark);white-space:nowrap;font-weight:400}
+
+.results-section{background:linear-gradient(180deg,var(--bg) 0%,rgba(180,155,100,0.04) 100%)}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.result-card{background:var(--bg);border:1px solid rgba(0,0,0,0.06);border-radius:var(--radius);padding:2rem;text-align:center;transition:all .3s;box-shadow:0 1px 3px rgba(0,0,0,0.02)}
+.result-card:hover{border-color:rgba(180,155,100,0.4);transform:translateY(-4px);box-shadow:0 12px 32px rgba(180,155,100,0.08)}
+.result-num{font-family:'Inter',sans-serif;font-size:2.2rem;font-weight:600;margin-bottom:8px;background:var(--gold-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.result-card h3{font-size:0.95rem;font-weight:500;margin-bottom:6px;color:var(--accent)}
+.result-card p{font-size:13px;color:var(--text2)}
+
+.pricing-section{text-align:center}
+.price-card{max-width:520px;margin:0 auto;background:var(--bg);border:2px solid var(--gold);border-radius:24px;padding:3rem;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(180,155,100,0.12)}
+.price-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--gold-gradient)}
+.price-old{font-size:1.1rem;color:var(--text3);text-decoration:line-through;margin-bottom:8px}
+.price-current{font-family:'Inter',sans-serif;font-size:3.2rem;font-weight:600;margin-bottom:4px;color:var(--accent);letter-spacing:-0.02em}
+.price-current span{font-size:1.2rem;font-weight:400;color:var(--text2)}
+.price-per{font-size:14px;color:var(--text2);margin-bottom:2rem}
+.price-features{list-style:none;text-align:left;margin-bottom:2rem}
+.price-features li{padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.05);font-size:15px;display:flex;align-items:center;gap:12px;color:var(--accent)}
+.price-features li::before{content:'';width:20px;height:20px;background:rgba(180,155,100,0.12);border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23B49B64'%3E%3Cpath d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z'/%3E%3C/svg%3E");background-size:14px;background-repeat:no-repeat;background-position:center}
+.guarantee{margin-top:1.5rem;font-size:13px;color:var(--text3);display:flex;align-items:center;justify-content:center;gap:8px}
+
+.faq-section{background:var(--surface)}
+.faq-list{max-width:700px;margin:0 auto}
+.faq-item{border-bottom:1px solid rgba(0,0,0,0.06);padding:1.5rem 0}
+.faq-q{font-family:'Inter',sans-serif;font-size:1rem;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--accent)}
+.faq-q::after{content:'+';font-size:1.5rem;color:var(--gold);flex-shrink:0;transition:transform .3s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;font-size:14px;color:var(--text2);line-height:1.8}
+.faq-item.open .faq-a{max-height:300px;padding-top:12px}
+
+.final-cta{text-align:center;padding:6rem 2rem;position:relative}
+.final-cta::before{content:'';position:absolute;bottom:0;left:0;right:0;height:60%;background:radial-gradient(ellipse at center bottom,rgba(180,155,100,0.06) 0%,transparent 70%);pointer-events:none}
+.final-cta h2{font-family:'Inter',sans-serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:600;margin-bottom:1rem;position:relative;z-index:1;color:var(--accent);letter-spacing:-0.01em}
+.final-cta p{color:var(--text2);font-size:1.1rem;margin-bottom:2rem;position:relative;z-index:1}
+
+.footer{text-align:center;padding:2rem;border-top:1px solid rgba(0,0,0,0.06);font-size:13px;color:var(--text3)}
+
+.gold-line{width:60px;height:2px;background:var(--gold-gradient);margin:0 auto 2rem;border-radius:2px}
+
+@media(max-width:768px){
+.stats-row{gap:1.5rem}
+.stat-num{font-size:1.5rem}
+.module-card{grid-template-columns:auto 1fr;gap:1rem;padding:1.25rem}
+.module-tools{display:none}
+.price-card{padding:2rem}
+.price-current{font-size:2.5rem}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<div class="badge"><span class="dot"></span> 2026 жылдың ең сұранысты курсы</div>
+<h1>AI-мен контент жасауды<br><span class="gradient">10 күнде меңгер</span></h1>
+<p class="hero-sub">ChatGPT, Gemini, Grok, Midjourney, Kling, ElevenLabs, Suno — барлық AI құралдарды бір курстан үйрен. Қазақ тілінде. Нөлден бастап.</p>
+<div class="cta-group">
+<a href="#pricing" class="btn-primary">Курсқа тіркелу &rarr;</a>
+<a href="#modules" class="btn-secondary">Бағдарлама көру</a>
+</div>
+<div class="stats-row">
+<div class="stat"><div class="stat-num">5</div><div class="stat-label">модуль</div></div>
+<div class="stat"><div class="stat-num">10</div><div class="stat-label">күн</div></div>
+<div class="stat"><div class="stat-num">7+</div><div class="stat-label">AI құрал</div></div>
+<div class="stat"><div class="stat-num">20+</div><div class="stat-label">практика</div></div>
+</div>
+</section>
+
+<section class="pain-section">
+<div class="container">
+<div class="section-label">&#9670; Мәселе</div>
+<h2 class="section-title">Бұл таныс емес пе?</h2>
+<p class="section-desc">AI дүниесі тым жылдам өзгереді. Қай құралды үйрену керек, қайдан бастау керек — түсініксіз.</p>
+<div class="pain-grid">
+<div class="pain-card">
+<div class="pain-icon" style="background:rgba(180,155,100,0.1);color:var(--gold)">?</div>
+<h3>AI көп, уақыт аз</h3>
+<p>ChatGPT, Gemini, Midjourney, Kling... жүздеген құрал бар, бірақ қайсысын үйрену керек — белгісіз.</p>
+</div>
+<div class="pain-card">
+<div class="pain-icon" style="background:rgba(180,155,100,0.1);color:var(--gold)">!</div>
+<h3>Бәсекелестер алда кетіп барады</h3>
+<p>Сіздің бәсекелестеріңіз AI-мен контент жасап, уақыт үнемдеп жатыр. Ал сіз әлі қолмен жасап отырсыз.</p>
+</div>
+<div class="pain-card">
+<div class="pain-icon" style="background:rgba(180,155,100,0.1);color:var(--gold)">~</div>
+<h3>Нәтиже шықпайды</h3>
+<p>AI-ды қолданып көрдіңіз, бірақ нәтиже нашар шықты. Промпт жазу — бұл бөлек өнер.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="modules">
+<div class="container">
+<div class="section-label">&#9670; Бағдарлама</div>
+<h2 class="section-title">5 модуль. 10 күн. Нөлден Creator-ға.</h2>
+<p class="section-desc">Әр модуль практикаға бағытталған — видео сабақ + PDF материал + тапсырма.</p>
+<div class="modules-grid">
+<div class="module-card">
+<div class="module-num" style="background:rgba(180,155,100,0.1);color:var(--gold-dark)">01</div>
+<div class="module-info">
+<h3>AI негіздері + мәтін генерациясы</h3>
+<p>AI деген не, промпт-инженерия, контент-план жасау</p>
+</div>
+<div class="module-tools">
+<span class="tool-tag">ChatGPT</span>
+<span class="tool-tag">Gemini</span>
+<span class="tool-tag">Grok</span>
+</div>
+</div>
+<div class="module-card">
+<div class="module-num" style="background:rgba(180,155,100,0.1);color:var(--gold-dark)">02</div>
+<div class="module-info">
+<h3>AI сурет генерациясы</h3>
+<p>Фотореалистік суреттер, брендке визуал пакет жасау</p>
+</div>
+<div class="module-tools">
+<span class="tool-tag">Midjourney</span>
+<span class="tool-tag">Nano Banana 2</span>
+</div>
+</div>
+<div class="module-card">
+<div class="module-num" style="background:rgba(180,155,100,0.1);color:var(--gold-dark)">03</div>
+<div class="module-info">
+<h3>AI видео генерациясы</h3>
+<p>Мәтіннен видео, суреттен видео, Reels/Shorts жасау</p>
+</div>
+<div class="module-tools">
+<span class="tool-tag">Kling AI</span>
+</div>
+</div>
+<div class="module-card">
+<div class="module-num" style="background:rgba(180,155,100,0.1);color:var(--gold-dark)">04</div>
+<div class="module-info">
+<h3>AI аудио және музыка</h3>
+<p>Дауыс клондау, voiceover, AI музыка генерациясы</p>
+</div>
+<div class="module-tools">
+<span class="tool-tag">ElevenLabs</span>
+<span class="tool-tag">Suno</span>
+</div>
+</div>
+<div class="module-card">
+<div class="module-num" style="background:rgba(180,155,100,0.1);color:var(--gold-dark)">05</div>
+<div class="module-info">
+<h3>Финалдық жоба</h3>
+<p>Барлық AI құралдарды біріктіріп толық контент-пакет жасау</p>
+</div>
+<div class="module-tools">
+<span class="tool-tag">Барлық құралдар</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="results-section">
+<div class="container">
+<div class="section-label">&#9670; Нәтижелер</div>
+<h2 class="section-title">Курстан кейін сіз:</h2>
+<div class="results-grid">
+<div class="result-card">
+<div class="result-num">7+</div>
+<h3>AI құралды меңгересіз</h3>
+<p>ChatGPT, Gemini, Grok, Midjourney, Nano Banana 2, Kling, ElevenLabs, Suno</p>
+</div>
+<div class="result-card">
+<div class="result-num">10x</div>
+<h3>Жылдамырақ жұмыс</h3>
+<p>Бұрын 5 сағат кеткен контентті 30 минутта жасайсыз</p>
+</div>
+<div class="result-card">
+<div class="result-num">100%</div>
+<h3>Практикалық дағды</h3>
+<p>Портфолиоңызға дайын жобалармен бітіресіз</p>
+</div>
+<div class="result-card">
+<div class="result-num">&infin;</div>
+<h3>Шексіз мүмкіндік</h3>
+<p>Фриланс, SMM, бизнес, контент — кез келген салада қолданасыз</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="pricing-section" id="pricing">
+<div class="container">
+<div class="section-label">&#9670; Баға</div>
+<h2 class="section-title">Өзіңізге сай пакетті таңдаңыз</h2>
+<p class="section-desc" style="margin-left:auto;margin-right:auto;text-align:center">Бір кофеханадағы бірнеше кесе кофенің бағасына — болашағыңызды өзгертетін білім.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:960px;margin:0 auto;align-items:start">
+
+<div class="price-card" style="border-color:rgba(0,0,0,0.08);box-shadow:0 4px 20px rgba(0,0,0,0.04)">
+<div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:16px">AI курсы</div>
+<div class="price-current" style="font-size:2.5rem">10 000 <span>&#8376;</span></div>
+<div class="price-per">Жасанды интеллект курсы</div>
+<ul class="price-features">
+<li>5 модуль, 20 видео-сабақ</li>
+<li>ChatGPT, Gemini, Grok</li>
+<li>Midjourney, Nano Banana 2</li>
+<li>Kling, ElevenLabs, Suno</li>
+<li>PDF материалдар + шаблондар</li>
+<li>150+ промпт жинағы</li>
+<li>Сертификат</li>
+</ul>
+<a href="https://api.whatsapp.com/message/Q3M5KXYAMJKOK1?autoload=1&app_absent=0" target="_blank" class="btn-primary" style="width:100%;justify-content:center;font-size:16px;padding:14px">Таңдау &rarr;</a>
+</div>
+
+<div class="price-card" style="border-color:var(--gold);box-shadow:0 20px 60px rgba(180,155,100,0.15);transform:scale(1.03)">
+<div style="background:var(--gold-gradient);color:#fff;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2px;padding:6px 16px;border-radius:20px;display:inline-block;margin-bottom:16px">Ең тиімді</div>
+<div class="price-old" style="margin-bottom:4px">20 000 &#8376;</div>
+<div class="price-current" style="font-size:2.8rem">15 000 <span>&#8376;</span></div>
+<div class="price-per">AI курсы + Вайб кодинг курсы</div>
+<ul class="price-features">
+<li style="font-weight:600">AI курсының барлық мазмұны</li>
+<li style="font-weight:600">Вайб кодинг курсының барлық мазмұны</li>
+<li>Кодсыз қосымша жасау</li>
+<li>AI + кодинг біріктіру дағдылары</li>
+<li>Екі курстың материалдары</li>
+<li>Жабық Telegram чат</li>
+<li>Мәңгілік қолжетімділік</li>
+<li>Сертификат (2 курс)</li>
+</ul>
+<a href="https://api.whatsapp.com/message/Q3M5KXYAMJKOK1?autoload=1&app_absent=0" target="_blank" class="btn-primary" style="width:100%;justify-content:center;font-size:16px;padding:14px">Таңдау &rarr;</a>
+<div style="margin-top:12px;font-size:12px;color:var(--gold-dark);font-weight:500;text-align:center">5 000 &#8376; үнемдейсіз!</div>
+</div>
+
+<div class="price-card" style="border-color:rgba(0,0,0,0.08);box-shadow:0 4px 20px rgba(0,0,0,0.04)">
+<div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:16px">Вайб кодинг</div>
+<div class="price-current" style="font-size:2.5rem">10 000 <span>&#8376;</span></div>
+<div class="price-per">Вайб кодинг курсы</div>
+<ul class="price-features">
+<li>Кодсыз қосымша жасау</li>
+<li>AI арқылы сайт құру</li>
+<li>Прототиптен продуктіге</li>
+<li>No-code құралдар</li>
+<li>PDF материалдар + шаблондар</li>
+<li>Практикалық жобалар</li>
+<li>Сертификат</li>
+</ul>
+<a href="https://api.whatsapp.com/message/Q3M5KXYAMJKOK1?autoload=1&app_absent=0" target="_blank" class="btn-primary" style="width:100%;justify-content:center;font-size:16px;padding:14px">Таңдау &rarr;</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="faq-section">
+<div class="container">
+<div class="section-label">&#9670; Сұрақтар</div>
+<h2 class="section-title">Жиі қойылатын сұрақтар</h2>
+<div class="faq-list">
+<div class="faq-item">
+<div class="faq-q">Курсқа кім тіркеле алады?</div>
+<div class="faq-a">Кез келген адам! Арнайы техникалық білім қажет емес. Курс нөлден бастап түсіндіреді. Контент-крейторлар, кәсіпкерлер, фрилансерлер, студенттер — барлығына жарайды.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">Ағылшын тілін білу қажет пе?</div>
+<div class="faq-a">Курс толығымен қазақ тілінде. AI құралдарының интерфейсі ағылшынша болса да, біз барлығын қадам-қадам көрсетеміз. Негізгі ағылшын сөздерді курста үйретеміз.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">AI құралдар тегін бе?</div>
+<div class="faq-a">Көптеген құралдардың тегін нұсқасы бар: ChatGPT, Gemini, Grok, Nano Banana 2. Midjourney мен кейбір кеңейтілген мүмкіндіктер үшін ақылы жазылым қажет болуы мүмкін, бірақ біз тегін баламаларды да көрсетеміз.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">Курсқа қанша уақыт керек?</div>
+<div class="faq-a">Курс 10 күнге есептелген, күніне 1-2 сағат. Бірақ материалдарға мәңгілік қолжетімділік бар — өз қарқыныңызбен өтуге болады.</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="final-cta">
+<h2>AI дәуірі басталды.<br><span style="background:var(--gold-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Сіз дайынсыз ба?</span></h2>
+<p>10 000 &#8376; — бір курс. 15 000 &#8376; — екеуі бірге. Бұл сіздің болашағыңызға инвестиция.</p>
+<a href="https://api.whatsapp.com/message/Q3M5KXYAMJKOK1?autoload=1&app_absent=0" target="_blank" class="btn-primary" style="font-size:18px;padding:18px 48px">Курсқа тіркелу &rarr;</a>
+</section>
+
+<footer class="footer">
+<p>AI Creators курсы &copy; 2026. Барлық құқықтар қорғалған.</p>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(q=>{
+q.addEventListener('click',()=>{
+const item=q.parentElement;
+const wasOpen=item.classList.contains('open');
+document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+if(!wasOpen) item.classList.add('open');
+});
+});
+
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(e=>{
+if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}
+});
+},{threshold:0.1});
+
+document.querySelectorAll('.pain-card,.module-card,.result-card').forEach(el=>{
+el.style.opacity='0';el.style.transform='translateY(30px)';el.style.transition='all 0.6s ease';
+observer.observe(el);
+});
+</script>
+
+</body>
+</html>
